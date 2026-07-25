@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindPulse — Student Mental Health Predictor</title>
+  <meta name="description" content="Estimate a student's mental health score from their digital habits and lifestyle using a trained machine learning model." />
+
+  <!-- Favicon (inline data URI, no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234FD1C5'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%230B1020'/%3E%3Cpath d='M15 52 L32 52 L40 30 L52 72 L62 44 L70 52 L85 52' stroke='url(%23g)' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background layers -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__blob ambient__blob--1"></span>
+    <span class="ambient__blob ambient__blob--2"></span>
+    <span class="ambient__blob ambient__blob--3"></span>
+    <div class="ambient__grid"></div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand">
+        <span class="nav__mark"><i class="fa-solid fa-wave-square"></i></span>
+        <span class="nav__name">Mind<span class="nav__name-accent">Pulse</span></span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#top" class="nav__link">Home</a>
+        <a href="#assessment" class="nav__link">Assessment</a>
+        <a href="#about" class="nav__link">About</a>
+      </nav>
+
+      <a href="#assessment" class="nav__cta">
+        Start Assessment <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__copy fade-in">
+          <span class="eyebrow"><i class="fa-solid fa-brain"></i> ML-powered wellbeing signal</span>
+          <h1 class="hero__title">
+            Understand the pulse<br />
+            behind the <span class="hero__title-accent">scroll.</span>
+          </h1>
+          <p class="hero__subtitle">
+            MindPulse reads the quiet signals in a student's daily rhythm — screen time, sleep,
+            study load, movement — and turns them into a single, readable mental health score,
+            powered by a model trained on real student behavior data.
+          </p>
+          <div class="hero__actions">
+            <a href="#assessment" class="btn btn--primary">
+              <span>Run My Assessment</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            <a href="#about" class="btn btn--ghost">How it works</a>
+          </div>
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-num">12</span>
+              <span class="hero__stat-label">signals analyzed</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num">0–100</span>
+              <span class="hero__stat-label">score range</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num">&lt;1s</span>
+              <span class="hero__stat-label">to predict</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual fade-in" aria-hidden="true">
+          <div class="pulse-card">
+            <div class="pulse-card__head">
+              <span class="pulse-dot"></span> Live signal
+            </div>
+            <svg class="pulse-wave" viewBox="0 0 400 120" preserveAspectRatio="none">
+              <path class="pulse-wave__path" d="M0,60 L40,60 L55,20 L75,100 L95,40 L115,60 L400,60" />
+            </svg>
+            <div class="pulse-card__meta">
+              <span>Sleep</span><span>Usage</span><span>Study</span><span>Stress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll-cue"><i class="fa-solid fa-chevron-down"></i></div>
+    </section>
+
+    <!-- ============ ASSESSMENT FORM ============ -->
+    <section class="assessment" id="assessment">
+      <div class="section-head fade-in">
+        <span class="eyebrow"><i class="fa-solid fa-clipboard-list"></i> Assessment</span>
+        <h2>Tell us about a typical day</h2>
+        <p>All fields help the model form an accurate picture. Nothing is stored — this stays in your browser.</p>
+      </div>
+
+      <form id="predictForm" class="glass-card form-card fade-in" novalidate>
+
+        <!-- Profile group -->
+        <fieldset class="form-group">
+          <legend><i class="fa-solid fa-user"></i> Profile</legend>
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" placeholder="e.g. 21" min="10" max="100" required />
+              <span class="field__help">Between 10 and 100 years</span>
+              <span class="field__error" id="err-age"></span>
+            </div>
+
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <span class="field__error" id="err-gender"></span>
+            </div>
+
+            <div class="field">
+              <label for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="" disabled selected>Select country</option>
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="UK">UK</option>
+                <option value="Germany">Germany</option>
+                <option value="Turkey">Turkey</option>
+                <option value="Mexico">Mexico</option>
+                <option value="France">France</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field__error" id="err-country"></span>
+            </div>
+
+            <div class="field field--conditional" id="countryOtherWrap" hidden>
+              <label for="countryOther">Specify country</label>
+              <input type="text" id="countryOther" name="countryOther" placeholder="e.g. Brazil" />
+              <span class="field__error" id="err-countryOther"></span>
+            </div>
+
+            <div class="field">
+              <label for="acedemic_level">Academic Level</label>
+              <select id="acedemic_level" name="acedemic_level" required>
+                <option value="" disabled selected>Select level</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+              <span class="field__error" id="err-acedemic_level"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Digital habits group -->
+        <fieldset class="form-group">
+          <legend><i class="fa-solid fa-mobile-screen-button"></i> Digital Habits</legend>
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="most_used_platform">Most Used Platform</label>
+              <select id="most_used_platform" name="most_used_platform" required>
+                <option value="" disabled selected>Select platform</option>
+                <option>Facebook</option>
+                <option>Instagram</option>
+                <option>LinkedIn</option>
+                <option>Snapchat</option>
+                <option>Twitter</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>LINE</option>
+                <option>KakaoTalk</option>
+                <option>VKontakte</option>
+                <option>WhatsApp</option>
+                <option>WeChat</option>
+              </select>
+              <span class="field__error" id="err-most_used_platform"></span>
+            </div>
+
+            <div class="field">
+              <label for="purpose_of_use">Purpose of Use</label>
+              <select id="purpose_of_use" name="purpose_of_use" required>
+                <option value="" disabled selected>Select purpose</option>
+                <option value="Networking">Networking</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="News">News</option>
+              </select>
+              <span class="field__error" id="err-purpose_of_use"></span>
+            </div>
+
+            <div class="field">
+              <label for="avg_daily_usage_hours">Avg. Daily Usage (hrs)</label>
+              <input type="number" id="avg_daily_usage_hours" name="avg_daily_usage_hours" placeholder="e.g. 4.5" min="0" max="24" step="0.1" required />
+              <span class="field__help">Hours per day on social media</span>
+              <span class="field__error" id="err-avg_daily_usage_hours"></span>
+            </div>
+
+            <div class="field">
+              <label for="daily_unlocks">Daily Phone Unlocks</label>
+              <input type="number" id="daily_unlocks" name="daily_unlocks" placeholder="e.g. 60" min="0" max="500" step="1" required />
+              <span class="field__help">Times you check your phone per day</span>
+              <span class="field__error" id="err-daily_unlocks"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Lifestyle group -->
+        <fieldset class="form-group">
+          <legend><i class="fa-solid fa-heart-pulse"></i> Lifestyle</legend>
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="study_hours">Study Hours (per day)</label>
+              <input type="number" id="study_hours" name="study_hours" placeholder="e.g. 3" min="0" max="24" step="0.1" required />
+              <span class="field__error" id="err-study_hours"></span>
+            </div>
+
+            <div class="field">
+              <label for="physical_activity_hours">Physical Activity (hrs/day)</label>
+              <input type="number" id="physical_activity_hours" name="physical_activity_hours" placeholder="e.g. 1" min="0" max="24" step="0.1" required />
+              <span class="field__error" id="err-physical_activity_hours"></span>
+            </div>
+
+            <div class="field">
+              <label for="sleep_hours_per_night">Sleep (hrs/night)</label>
+              <input type="number" id="sleep_hours_per_night" name="sleep_hours_per_night" placeholder="e.g. 7" min="0" max="24" step="0.1" required />
+              <span class="field__error" id="err-sleep_hours_per_night"></span>
+            </div>
+
+            <div class="field">
+              <label for="stress_level">Stress Level</label>
+              <select id="stress_level" name="stress_level" required>
+                <option value="" disabled selected>Select stress level</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Very High">Very High</option>
+              </select>
+              <span class="field__error" id="err-stress_level"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary btn--submit" id="submitBtn">
+            <span class="btn__label"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze My Score</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+          <button type="reset" class="btn btn--ghost" id="resetBtn">
+            <i class="fa-solid fa-rotate-left"></i> Clear Form
+          </button>
+        </div>
+        <p class="loading-text" id="loadingText" hidden>Analyzing mental health...</p>
+      </form>
+
+      <!-- ============ RESULT CARD ============ -->
+      <div class="glass-card result-card" id="resultCard" hidden>
+        <button class="result-card__close" id="closeResult" aria-label="Close result"><i class="fa-solid fa-xmark"></i></button>
+        <div class="result-card__icon" id="resultIcon"><i class="fa-solid fa-brain"></i></div>
+        <span class="result-card__eyebrow">Predicted Mental Health Score</span>
+        <div class="result-card__score" id="resultScore">--</div>
+        <div class="result-card__label" id="resultLabel">—</div>
+
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress__track">
+            <div class="progress__fill" id="progressFill">
+              <span class="progress__pulseline"></span>
+            </div>
+          </div>
+          <div class="progress__scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        </div>
+
+        <p class="result-card__desc" id="resultDesc"></p>
+        <button class="btn btn--primary" id="tryAgainBtn"><i class="fa-solid fa-arrow-rotate-right"></i> Try Another Assessment</button>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="glass-card about-card fade-in">
+        <div class="about-card__col">
+          <span class="eyebrow"><i class="fa-solid fa-diagram-project"></i> How it works</span>
+          <h2>A model trained on real student habits</h2>
+          <p>
+            MindPulse sends your inputs to a FastAPI backend serving a regression model trained on
+            student social-media and lifestyle survey data. It weighs sleep, study load, screen time,
+            movement, and stress together to estimate a wellbeing score from 0–100.
+          </p>
+        </div>
+        <ul class="about-card__list">
+          <li><i class="fa-solid fa-shield-halved"></i> Runs locally — your data never leaves this session.</li>
+          <li><i class="fa-solid fa-gauge-high"></i> Predictions return in under a second.</li>
+          <li><i class="fa-solid fa-triangle-exclamation"></i> Educational tool only — not a clinical diagnosis.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="nav__mark"><i class="fa-solid fa-wave-square"></i></span>
+        <span>MindPulse</span>
+      </div>
+      <p class="footer__disclaimer">
+        MindPulse is an educational demo, not a medical device. If you or someone you know is
+        struggling, please reach out to a licensed mental health professional or local crisis line.
+      </p>
+      <p class="footer__copy">&copy; 2026 MindPulse. Built for a student mental health prediction project.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
